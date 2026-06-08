@@ -36,8 +36,27 @@ npm install react@^19.0.0 react-dom@^19.0.0
 1. **Import the CSS file** in your app's root file:
 
 ```tsx
-import "@kel/ui-components/styles.css";
+import "kel-ui-components/styles.css";
 ```
+
+> **Using Tailwind CSS v4?** This stylesheet is published inside a CSS cascade
+> layer (`@layer kel-ui-components`) so its base utilities (`.hidden`, `.block`,
+> …) never override your app's own Tailwind utilities. For that to work the
+> layer must rank **below** your Tailwind utilities — and because cascade layer
+> order is fixed by first declaration, you must declare it **before** importing
+> Tailwind:
+>
+> ```css
+> /* your app's main stylesheet, e.g. index.css */
+> @layer kel-ui-components;          /* declared first → lowest priority */
+> @import "tailwindcss";
+> @import "kel-ui-components/styles.css";
+> ```
+>
+> Without that line the stylesheet is imported after Tailwind, its layer ranks
+> highest, and its utilities can silently override yours (e.g. responsive
+> variants like `sm:block` stop working). Alternatively, import the stylesheet
+> *before* Tailwind, which has the same effect.
 
 2. **Configure Tailwind CSS** (if you're using Tailwind in your project):
 
