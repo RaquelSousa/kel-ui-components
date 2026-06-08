@@ -1,6 +1,6 @@
 {
   "name": "kel-ui-components",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "type": "module",
   "description": "A modern, accessible UI component library built with React, TypeScript, and Tailwind CSS",
   "main": "dist/index.js",
@@ -21,7 +21,7 @@
   },
   "scripts": {
     "build": "rollup -c && npm run build:css",
-    "build:css": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --minify",
+    "build:css": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles.css --minify && node scripts/wrap-layer.mjs",
     "dev": "rollup -c -w",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
